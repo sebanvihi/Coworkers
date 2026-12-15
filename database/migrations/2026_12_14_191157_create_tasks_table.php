@@ -12,12 +12,16 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('tasks', function (Blueprint $table) {
-            $table->id('task_id');
-            $table->foreignKey('delegated_by')->constrained('users')->cascadeOnDelete();
-            $table->foreignKey('delegated_to')->constrained()->cascadeOnDelete();
+            $table->id();
+            $table->foreignId('delegated_by')->constrained('users')->cascadeOnDelete();
+            $table->foreignId('delegated_to')->constrained('users')->cascadeOnDelete();
             $table->string('title');
-            $table->string('description')->nullable();
-            $table->date('started_at');
+            $table->text('description')->nullable();
+            $table->foreignId('category_id')->constrained('categories');
+            $table->enum('category', ['soporte','redes','programacion','reuniones','inventario'])->default('programacion');
+            $table->enum('priority',['baja','media','alta'])->default('media');
+            $table->enum('status',['sin iniciar','atrasada','en progreso','casi completa','verificando','finalizada']);
+            $table->date('started_at')->nullable();
             $table->date('finished_at')->nullable();
             $table->timestamps();
         });
